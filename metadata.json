@@ -1,0 +1,6 @@
+{
+  "name": "MT Near Chat",
+  "description": "Nearby & real-time messaging, voice notes, photo sharing, voice & video calling, statuses, and peer-to-peer connect.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
