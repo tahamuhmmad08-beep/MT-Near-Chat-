@@ -3,6 +3,12 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-registerSW({ immediate: true });
+try {
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    registerSW({ immediate: true });
+  }
+} catch {
+  // Ignore service worker registration errors in restricted mobile browsers or iframes
+}
 
 createRoot(document.getElementById('root')!).render(<App />);

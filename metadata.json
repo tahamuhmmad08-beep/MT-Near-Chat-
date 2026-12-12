@@ -1,6 +1,6 @@
 {
-  "name": "MT Near Chat",
-  "description": "Nearby & real-time messaging, voice notes, photo sharing, voice & video calling, statuses, and peer-to-peer connect.",
-  "requestFramePermissions": ["microphone", "camera"],
+  "name": "TA Pro AI",
+  "description": "TA Pro AI — Your Intelligent AI Assistant by Muhammad Taha Ansari for chat, graphic designing, MDCAT preparation, coding, and document analysis.",
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -15,11 +15,11 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'MT Near Chat',
-          short_name: 'MT Near Chat',
-          description: 'Nearby & real-time messaging, voice notes, photo sharing, voice & video calling, statuses, and peer-to-peer connect.',
-          theme_color: '#0b141a',
-          background_color: '#0b141a',
+          name: 'TA Pro AI',
+          short_name: 'TA Pro AI',
+          description: 'Your Intelligent AI Assistant by Muhammad Taha Ansari.',
+          theme_color: '#0f1117',
+          background_color: '#0f1117',
           display: 'standalone',
           start_url: '/',
           scope: '/',
@@ -78,6 +78,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

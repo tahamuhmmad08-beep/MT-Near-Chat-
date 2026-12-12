@@ -1,82 +1,89 @@
-export type MessageType = 'text' | 'image' | 'audio';
-export type MessageStatus = 'sent' | 'delivered' | 'read';
-export type TransportMode = 'internet' | 'nearby' | 'bluetooth';
+export type AppMode = 'chat' | 'designer' | 'mdcat' | 'coding';
 
-export interface UserProfile {
+export interface AttachmentItem {
   id: string;
-  phone: string;
-  canonicalPhone: string;
   name: string;
-  about: string;
-  avatarColor: string;
-  avatarImage?: string;
-  nearbyCode: string;
-  bluetoothDeviceName?: string;
-  nearbyDiscoverable: boolean;
-  hasPin: boolean;
-  createdAt: number;
-  lastSeen: number;
-  online?: boolean;
+  mimeType: string;
+  size: number;
+  /** Base64 data without data: prefix (for images/PDF/docx) or raw UTF-8 text for code/txt */
+  data: string;
+  isText: boolean;
+  previewUrl?: string;
 }
 
-export interface ContactRecord {
-  id: string;
-  ownerCanonical: string;
-  contactPhone: string;
-  contactCanonical: string;
-  contactName: string;
-  savedAt: number;
-  isRegistered?: boolean;
-  peerProfile?: UserProfile | null;
+export interface SearchSource {
+  title: string;
+  uri: string;
 }
 
 export interface ChatMessage {
   id: string;
-  fromCanonical: string;
-  fromPhone: string;
-  toCanonical: string;
-  toPhone: string;
-  type: MessageType;
-  text?: string;
-  mediaData?: string;
-  durationSec?: number;
+  role: 'user' | 'assistant';
+  content: string;
   createdAt: number;
-  status: MessageStatus;
-  transport: TransportMode;
+  attachments?: AttachmentItem[];
+  sources?: SearchSource[];
+  error?: boolean;
 }
 
-export type CallKind = 'voice' | 'video';
-export type CallOutcome = 'ringing' | 'answered' | 'missed' | 'declined' | 'ended';
-
-export interface CallRecord {
+export interface Conversation {
   id: string;
-  callerCanonical: string;
-  callerPhone: string;
-  callerName: string;
-  calleeCanonical: string;
-  calleePhone: string;
-  calleeName: string;
-  kind: CallKind;
-  status: CallOutcome;
-  startedAt: number;
-  answeredAt?: number;
-  endedAt?: number;
-  durationSec: number;
-  transport: 'webrtc' | 'nearby';
+  title: string;
+  mode: AppMode;
+  messages: ChatMessage[];
+  createdAt: number;
+  updatedAt: number;
 }
 
-export interface StatusStory {
+export interface UserPreferences {
+  theme: 'dark' | 'light';
+  language: 'auto' | 'en' | 'ur' | 'roman-ur';
+  responseStyle: 'balanced' | 'concise' | 'detailed';
+  voiceEnabled: boolean;
+  webSearchDefault: boolean;
+}
+
+export interface UserAccount {
   id: string;
-  authorCanonical: string;
-  authorPhone: string;
-  authorName: string;
-  authorColor: string;
-  authorAvatar?: string;
-  type: 'text' | 'image';
-  text?: string;
-  mediaData?: string;
-  bgColor: string;
+  name: string;
+  email: string;
+  avatarColor: string;
+  avatarImage?: string;
+  preferences: UserPreferences;
+  questionsAsked: number;
   createdAt: number;
-  expiresAt: number;
-  viewers: string[];
+}
+
+export interface GraphicDesignSpec {
+  id: string;
+  title: string;
+  category: string;
+  dimensions: string;
+  width: number;
+  height: number;
+  svgMarkup: string;
+  palette: string[];
+  notes: string;
+  createdAt: number;
+}
+
+export interface MdcatQuestion {
+  id: string;
+  subject: string;
+  topic: string;
+  difficulty: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface MdcatAttempt {
+  id: string;
+  subject: string;
+  topic: string;
+  total: number;
+  correct: number;
+  weakTopics: string[];
+  createdAt: number;
 }
